@@ -1,0 +1,67 @@
+name: Vortrag bestellen
+description: Stell dir aus den Modulen einen Vortrag zusammen. Die fertige ODP und PDF kommen automatisch als Kommentar.
+title: "Vortrag: "
+labels: ["vortrag"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Füll das Formular aus und klick auf **Submit new issue**. Nach ein paar Minuten antwortet ein Bot mit Links zu ODP und PDF.
+        Möchtest du etwas ändern? Bearbeite einfach dieses Issue, dann wird der Vortrag neu gebaut.
+
+        Die Module erscheinen in der Reihenfolge der Liste. Für eine andere Reihenfolge leg eine Vortragsdatei in `vortraege/` an (siehe `vortraege/README.md`).
+  - type: input
+    id: titel
+    attributes:
+      label: Titel
+      description: Steht groß auf der Titelfolie.
+      value: "25 Jahre Freifunk"
+    validations:
+      required: true
+  - type: input
+    id: untertitel
+    attributes:
+      label: Untertitel
+      description: z. B. Name der Veranstaltung
+      placeholder: "Chemnitzer Linux-Tage 2027"
+  - type: input
+    id: vortragende
+    attributes:
+      label: Vortragende
+      placeholder: "Name, Freifunk-Community"
+  - type: input
+    id: datum
+    attributes:
+      label: Datum
+      placeholder: "21. März 2027"
+  - type: dropdown
+    id: fassung
+    attributes:
+      label: Fassung
+      description: Die Kurzfassung nimmt pro Modul nur die wichtigsten Folien.
+      options:
+        - lang
+        - kurz
+      default: 0
+    validations:
+      required: true
+  - type: checkboxes
+    id: module
+    attributes:
+      label: Module
+      description: Welche Module sollen in den Vortrag? Stand der Module siehe INHALTE.md.
+      options:
+        - label: "01-vision-und-werte – Vision und Werte"
+        - label: "02-wie-es-funktioniert – Wie Freifunk funktioniert"
+        - label: "03-25-jahre-freifunk – 25 Jahre Freifunk (in Arbeit)"
+        - label: "04-technik-heute – Technik heute (in Arbeit)"
+        - label: "05-mitmachen – Mitmachen (in Arbeit)"
+        - label: "06-gesellschaft-und-politik – Gesellschaft und Politik (in Arbeit)"
+        - label: "07-community-und-infrastruktur – Community und Infrastruktur (in Arbeit)"
+        - label: "08-reclaim-your-internet – Reclaim your Internet (in Arbeit)"
+        - label: "99-eure-community – Vorlage für eure Community (in Arbeit)"
+  - type: input
+    id: kontakt
+    attributes:
+      label: Kontakt auf der Schlussfolie
+      value: "freifunk.net"

@@ -15,6 +15,16 @@ scripts/vortrag.py vortraege/clt-2027.yaml --zeit   # nur Sprechzeit anzeigen
 
 `scripts/build.sh` baut alle Module und alle Vorträge auf einmal.
 
+## Ohne Git: Vortrag per Issue bestellen
+
+Unter **Issues → New issue → Vortrag bestellen** gibt es ein Formular mit Titel, Namen, Fassung und Häkchen für die Module. Nach dem Absenden baut GitHub Actions den Vortrag und antwortet nach ein paar Minuten mit Links zu ODP und PDF. Wird das Issue bearbeitet, wird der Vortrag neu gebaut.
+
+Die Module erscheinen dabei in der Reihenfolge der Liste. Für eine eigene Reihenfolge eine Vortragsdatei anlegen.
+
+## Fertige Folien herunterladen
+
+Bei jeder Änderung auf `main` werden alle Module und Beispielvorträge neu gebaut und unter dem Release **„Aktuelle Folien“** bereitgestellt.
+
 ## Felder
 
 | Feld | Pflicht | Bedeutung |
