@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 320" role="img" aria-label="Häuser, die über ein Funk-Mesh verbunden sind">
+  <line x1="130" y1="150" x2="280" y2="150" stroke="#dc0067" stroke-width="3" fill="none" stroke-dasharray="8 6" />
+  <line x1="280" y1="150" x2="460" y2="120" stroke="#dc0067" stroke-width="3" fill="none" stroke-dasharray="8 6" />
+  <line x1="460" y1="120" x2="640" y2="155" stroke="#dc0067" stroke-width="3" fill="none" stroke-dasharray="8 6" />
+  <line x1="640" y1="155" x2="800" y2="145" stroke="#dc0067" stroke-width="3" fill="none" stroke-dasharray="8 6" />
+  <line x1="280" y1="150" x2="640" y2="155" stroke="#dc0067" stroke-width="3" fill="none" stroke-dasharray="8 6" />
+  <g transform="translate(40,120)">
+    <polygon points="90,0 180,55 0,55" fill="#dc0067" stroke="#333" stroke-width="3" />
+    <rect x="18" y="55" width="144" height="95" fill="#fff" stroke="#333" stroke-width="3" />
+    <rect x="72" y="95" width="36" height="55" fill="#f7f2f5" stroke="#333" stroke-width="3" />
+    <path d="M70 48c14-14 36-14 50 0" fill="none" stroke="#dc0067" stroke-width="3" />
+    <text x="90" y="175" text-anchor="middle" fill="#333" font-size="18">Fenster</text>
+  </g>
+  <g transform="translate(200,95)">
+    <polygon points="90,0 180,55 0,55" fill="#dc0067" stroke="#333" stroke-width="3" />
+    <rect x="18" y="55" width="144" height="110" fill="#fff" stroke="#333" stroke-width="3" />
+    <rect x="72" y="105" width="36" height="60" fill="#f7f2f5" stroke="#333" stroke-width="3" />
+    <path d="M70 48c14-14 36-14 50 0" fill="none" stroke="#dc0067" stroke-width="3" />
+    <text x="90" y="190" text-anchor="middle" fill="#333" font-size="18">Nachbarhaus</text>
+  </g>
+  <g transform="translate(385,55)">
+    <polygon points="90,0 180,55 0,55" fill="#dc0067" stroke="#333" stroke-width="3" />
+    <rect x="18" y="55" width="144" height="130" fill="#fff" stroke="#333" stroke-width="3" />
+    <rect x="72" y="115" width="36" height="70" fill="#f7f2f5" stroke="#333" stroke-width="3" />
+    <path d="M70 48c14-14 36-14 50 0" fill="none" stroke="#dc0067" stroke-width="3" />
+    <text x="90" y="210" text-anchor="middle" fill="#333" font-size="18">Café</text>
+  </g>
+  <g transform="translate(560,110)">
+    <polygon points="90,0 180,55 0,55" fill="#dc0067" stroke="#333" stroke-width="3" />
+    <rect x="18" y="55" width="144" height="100" fill="#fff" stroke="#333" stroke-width="3" />
+    <rect x="72" y="100" width="36" height="55" fill="#f7f2f5" stroke="#333" stroke-width="3" />
+    <path d="M70 48c14-14 36-14 50 0" fill="none" stroke="#dc0067" stroke-width="3" />
+    <text x="90" y="180" text-anchor="middle" fill="#333" font-size="18">Dach</text>
+  </g>
+  <g transform="translate(720,90)">
+    <polygon points="90,0 180,55 0,55" fill="#dc0067" stroke="#333" stroke-width="3" />
+    <rect x="18" y="55" width="144" height="115" fill="#fff" stroke="#333" stroke-width="3" />
+    <rect x="72" y="105" width="36" height="65" fill="#f7f2f5" stroke="#333" stroke-width="3" />
+    <path d="M70 48c14-14 36-14 50 0" fill="none" stroke="#dc0067" stroke-width="3" />
+    <text x="90" y="195" text-anchor="middle" fill="#333" font-size="18">Marktplatz</text>
+  </g>
+</svg>
