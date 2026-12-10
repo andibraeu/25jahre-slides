@@ -1,0 +1,84 @@
+name: Vortrag bestellen
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: vortrag-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  bauen:
+    if: contains(github.event.issue.labels.*.name, 'vortrag') && github.event.issue.state == 'open'
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NR: ${{ github.event.issue.number }}
+      # Der Issue-Text wird nur über eine Umgebungsvariable weitergegeben, nie direkt ins Skript eingesetzt.
+      ISSUE_BODY: ${{ github.event.issue.body }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Werkzeuge installieren
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pandoc libreoffice-impress fonts-dejavu
+          pip install pyyaml
+
+      - name: Formular auslesen
+        id: lesen
+        run: |
+          mkdir -p tmp
+          if printf '%s' "$ISSUE_BODY" | scripts/issue_zu_vortrag.py "tmp/vortrag-$NR.yaml" 2> tmp/fehler.txt; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Fehler melden
+        if: steps.lesen.outputs.ok != 'true'
+        run: |
+          {
+            echo "Den Vortrag konnte ich nicht zusammenstellen:"
+            echo
+            sed 's/^/> /' tmp/fehler.txt
+            echo
+            echo "Bitte bearbeite das Issue, dann versuche ich es erneut."
+          } > tmp/kommentar.md
+          gh issue comment "$NR" --body-file tmp/kommentar.md
+          exit 1
+
+      - name: Vortrag bauen
+        run: |
+          scripts/vortrag.py "tmp/vortrag-$NR.yaml" | tee tmp/bericht.txt
+
+      - name: Dateien bereitstellen
+        run: |
+          tag="vortrag-$NR"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --prerelease --latest=false \
+              --title "Vortrag aus Issue #$NR" --notes "Automatisch gebaut aus #$NR."
+          fi
+          gh release upload "$tag" "build/vortrag-$NR.odp" "build/vortrag-$NR.pdf" --clobber
+          base="https://github.com/${GITHUB_REPOSITORY}/releases/download/$tag"
+          {
+            echo "Dein Vortrag ist fertig:"
+            echo
+            echo "- **ODP (LibreOffice Impress):** $base/vortrag-$NR.odp"
+            echo "- **PDF:** $base/vortrag-$NR.pdf"
+            echo
+            echo "Geschätzte Sprechzeit laut Notizen:"
+            echo
+            echo '```'
+            cat tmp/bericht.txt
+            echo '```'
+            echo
+            echo "Möchtest du etwas ändern? Bearbeite einfach das Issue, dann baue ich den Vortrag neu."
+            echo "Ist er fertig, kannst du das Issue schließen."
+          } > tmp/kommentar.md
+          gh issue comment "$NR" --body-file tmp/kommentar.md

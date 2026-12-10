@@ -1,0 +1,48 @@
+name: Folien bauen
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Werkzeuge installieren
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pandoc libreoffice-impress fonts-dejavu
+          pip install pyyaml
+
+      - name: Alle Module und Vorträge bauen
+        run: scripts/build.sh
+
+      - name: Als Artefakt hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: folien
+          path: build/
+
+      - name: Release "aktuell" aktualisieren
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="Automatisch gebaut aus Commit ${GITHUB_SHA::7}. Alle Module und Beispielvorträge als ODP und PDF."
+          if ! gh release view aktuell >/dev/null 2>&1; then
+            gh release create aktuell --title "Aktuelle Folien" --notes "$notes" --latest
+          else
+            gh release edit aktuell --notes "$notes"
+          fi
+          gh release upload aktuell build/*.odp build/*.pdf --clobber
