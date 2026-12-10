@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Baut alle Module (oder die angegebenen) als ODP und PDF nach build/.
+# Baut alle Module (oder die angegebenen) als ODP und PDF nach build/,
+# ohne Argumente zusätzlich alle Vorträge aus vortraege/*.yaml.
 # PPTX dient nur als Zwischenformat, weil Pandoc nicht direkt ODP schreibt.
 #
 # Benötigt: pandoc, LibreOffice (soffice)
@@ -28,5 +29,13 @@ for m in "${modules[@]}"; do
   soffice --headless --convert-to odp --outdir "$out" "$tmp/$m.pptx" >/dev/null
   soffice --headless --convert-to pdf --outdir "$out" "$tmp/$m.pptx" >/dev/null
 done
+
+if [ $# -eq 0 ]; then
+  for v in "$root"/vortraege/*.yaml; do
+    [ -e "$v" ] || continue
+    echo "Baue Vortrag $(basename "$v" .yaml)"
+    "$root/scripts/vortrag.py" "$v"
+  done
+fi
 
 echo "Fertig: $out"

@@ -56,7 +56,17 @@ module/
   07-community-und-infrastruktur/
   08-reclaim-your-internet/
   99-eure-community/        # Platzhalter-Vorlage
+vortraege/                  # Vortragsdateien: welche Module, lang oder kurz
+scripts/                    # build.sh (alles bauen), vortrag.py (einen Vortrag bauen)
 INHALTE.md                  # Übersicht: Quellen, Stand, offene Fragen
+```
+
+## Eigenen Vortrag zusammenstellen
+
+Eine Vortragsdatei in [`vortraege/`](vortraege/) legt fest, welche Module in welcher Reihenfolge vorkommen und ob die Lang- oder Kurzfassung genommen wird. Daraus baut `scripts/vortrag.py` eine fertige ODP und PDF mit Titel- und Schlussfolie und zeigt die geschätzte Sprechzeit an. Details: [vortraege/README.md](vortraege/README.md).
+
+```sh
+scripts/vortrag.py vortraege/beispiel-20min.yaml
 ```
 
 ## Mitmachen

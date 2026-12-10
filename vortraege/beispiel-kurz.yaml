@@ -1,0 +1,9 @@
+# Beispiel: Kurzvortrag aus den Kurzfassungen der Module (derzeit ca. 7 Minuten).
+titel: "25 Jahre Freifunk"
+untertitel: "Kurzvortrag"
+vortragende: "Name, Freifunk-Community"
+fassung: kurz
+module:
+  - 01-vision-und-werte
+  - 02-wie-es-funktioniert
+kontakt: "freifunk.net"

@@ -5,11 +5,12 @@ lang: de
 ---
 
 <!--
-Modul 02 · Zielgruppe: alle · Dauer: ca. 8 Minuten
+Modul 02 · Zielgruppe: alle · Dauer: ca. 7,5 Minuten
+Kurzfassung: Folien mit {.kurz}.
 Bewusst ohne Protokolle und Fachbegriffe. Technische Details gehören in Modul 04 "Technik heute".
 -->
 
-## So funktioniert's
+## So funktioniert's {.kurz}
 
 ![Nachbarinnen und Nachbarn stellen Router ins Fenster, die Router reichen Daten weiter](media/mesh.png)
 
@@ -67,7 +68,7 @@ Solche Standorte sind Gemeinschaftsprojekte: Sie werden zusammen geplant, mit Ei
 Hier passt gut ein Foto aus der eigenen Community (siehe Modul 99).
 :::
 
-## Nutzen ist ganz einfach
+## Nutzen ist ganz einfach {.kurz}
 
 - Offenes WLAN mit *freifunk* im Namen suchen
 - Keine Registrierung, kein Passwort

@@ -2,7 +2,7 @@
 
 | Datei | Urheber·in | Lizenz | Quelle |
 |---|---|---|---|
-| `media/mesh.svg`, `media/mesh.png` | Andreas Bräu (bitte bestätigen) | CC BY-SA 4.0 (bitte bestätigen) | Grafik aus dem Talk *Freifunk – Free networks for everyone*, Beschriftung übersetzt |
+| `media/mesh.svg`, `media/mesh.png` | **ungeklärt** | **ungeklärt** – vor Veröffentlichung klären oder ersetzen | Grafik aus dem Talk *Freifunk – Free networks for everyone*, Beschriftung übersetzt |
 
 ## Noch gesucht
 
