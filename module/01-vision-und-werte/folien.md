@@ -5,9 +5,8 @@ lang: de
 ---
 
 <!--
-Modul 01 · Zielgruppe: alle · Dauer: ca. 7 Minuten
-Langfassung: alle Folien. Lightning-Talk-Fassung (ca. 2 Minuten):
-Folien "Freifunk in einem Satz", "Was „frei“ bei uns heißt" und "Warum das wichtig ist".
+Modul 01 · Zielgruppe: alle · Dauer: ca. 8 Minuten
+Langfassung: alle Folien. Kurzfassung: Folien mit {.kurz}.
 -->
 
 ## Das Internet in deiner Tasche ist meistens gemietet
@@ -36,7 +35,7 @@ Was wäre, wenn Vernetzung eher wie ein Marktplatz funktioniert als wie ein Lade
 Von diesem Bild geht Freifunk aus: ein Netz, das den Menschen gehört, die damit leben.
 :::
 
-## Freifunk in einem Satz
+## Freifunk in einem Satz {.kurz}
 
 Eine **nichtkommerzielle** Initiative für **freie Funknetze**, aufgebaut und betrieben von den Menschen, die sie nutzen.
 
@@ -64,7 +63,7 @@ Drei Teile: freie Netze verbreiten. Kommunikationsmedien demokratisieren, also n
 Die nächste Folie erklärt, was „frei“ dabei konkret heißt.
 :::
 
-## Was „frei“ bei uns heißt
+## Was „frei“ bei uns heißt {.kurz}
 
 - **Offen und anonym zugänglich**: keine Registrierung, kein Passwort
 - **Nichtkommerziell**: keiner Geschäftsstrategie unterworfen
@@ -88,7 +87,7 @@ Dezentral: Es gibt keine Zentrale und keine Vorgaben von oben. Jede Community en
 Optional für Tech-Publikum: Grundlage dafür ist das Pico Peering Agreement, eine Art Netzneutralität im Kleinen.
 :::
 
-## Warum das wichtig ist
+## Warum das wichtig ist {.kurz}
 
 - Die digitale Spaltung verringern
 - Eine eigene, unabhängige Infrastruktur aufbauen

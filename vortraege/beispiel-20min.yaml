@@ -1,0 +1,15 @@
+# Beispiel: Standardvortrag für eine Tech-Konferenz.
+# Kopieren, umbenennen (z. B. clt-2027.yaml) und anpassen.
+titel: "25 Jahre Freifunk"
+untertitel: "Freie Netze von der Nachbarschaft für die Nachbarschaft"
+vortragende: "Name, Freifunk-Community"
+datum: "2027"
+fassung: lang
+module:
+  - 01-vision-und-werte
+  - 02-wie-es-funktioniert
+  # - 03-25-jahre-freifunk     # noch in Arbeit
+  # - 04-technik-heute         # noch in Arbeit
+  # - 05-mitmachen             # noch in Arbeit
+  # - 99-eure-community        # noch in Arbeit
+kontakt: "freifunk.net · community.freifunk.net"

@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Stellt aus einer Vortragsdatei (vortraege/*.yaml) eine Präsentation zusammen.
+
+Aufruf:
+    scripts/vortrag.py vortraege/beispiel-20min.yaml            # baut ODP + PDF nach build/
+    scripts/vortrag.py vortraege/beispiel-20min.yaml --nur-md   # nur das Markdown erzeugen
+    scripts/vortrag.py vortraege/beispiel-20min.yaml --zeit     # nur die Sprechzeit anzeigen
+
+Benötigt: Python 3 mit PyYAML, pandoc, LibreOffice (soffice).
+
+Format der Vortragsdatei: siehe vortraege/README.md
+"""
+import argparse
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+MODULE_DIR = ROOT / "module"
+
+FRONT_MATTER = re.compile(r"\A---\n.*?\n---\n", re.S)
+COMMENT = re.compile(r"<!--.*?-->", re.S)
+SLIDE_HEADING = re.compile(r"^## ", re.M)
+KURZ = re.compile(r"^## .*\{[^}]*\.kurz[^}]*\}", re.M)
+# "Ca. 90 Sekunden", "ca. 2 Minuten", "Ca. 1,5 Minuten", "Ca. eine Minute"
+DAUER = re.compile(
+    r"\bca\.\s*(\d+(?:[.,]\d+)?|eine|einer|zwei|drei|vier|fünf)\s*(Sekunden|Minuten?)",
+    re.I,
+)
+ZAHLWORT = {"eine": 1, "einer": 1, "zwei": 2, "drei": 3, "vier": 4, "fünf": 5}
+
+
+def fehler(text):
+    print(f"Fehler: {text}", file=sys.stderr)
+    sys.exit(1)
+
+
+def lade_vortrag(pfad):
+    daten = yaml.safe_load(Path(pfad).read_text(encoding="utf-8")) or {}
+    for feld in ("titel", "module"):
+        if not daten.get(feld):
+            fehler(f"'{feld}' fehlt in {pfad}")
+    fassung = daten.get("fassung", "lang")
+    if fassung not in ("lang", "kurz"):
+        fehler(f"'fassung' muss 'lang' oder 'kurz' sein, nicht '{fassung}'")
+    daten["fassung"] = fassung
+    return daten
+
+
+def folien_eines_moduls(name):
+    """Liefert die Folien eines Moduls als Liste von Markdown-Blöcken."""
+    datei = MODULE_DIR / name / "folien.md"
+    if not datei.exists():
+        fehler(f"Modul '{name}' gibt es nicht ({datei.relative_to(ROOT)})")
+    text = datei.read_text(encoding="utf-8")
+    text = FRONT_MATTER.sub("", text)
+    text = COMMENT.sub("", text)
+    # Bildpfade relativ zum Repo machen, damit pandoc sie vom Repo-Wurzelverzeichnis aus findet
+    text = re.sub(r"\]\((media/)", rf"](module/{name}/\1", text)
+    starts = [m.start() for m in SLIDE_HEADING.finditer(text)]
+    return [text[a:b].strip() + "\n" for a, b in zip(starts, starts[1:] + [len(text)])]
+
+
+def dauer_in_sekunden(folie):
+    m = DAUER.search(folie)
+    if not m:
+        return None
+    wert = m.group(1).lower()
+    zahl = ZAHLWORT.get(wert) or float(wert.replace(",", "."))
+    return zahl * (1 if m.group(2).lower().startswith("sek") else 60)
+
+
+def titel_der_folie(folie):
+    zeile = folie.splitlines()[0][3:]
+    return re.sub(r"\s*\{[^}]*\}\s*$", "", zeile).strip()
+
+
+def zeit(sekunden):
+    m, s = divmod(int(round(sekunden)), 60)
+    return f"{m}:{s:02d} min"
+
+
+def stelle_zusammen(vortrag):
+    """Gibt (markdown, zeitbericht) zurück."""
+    teile, bericht, gesamt = [], [], 0.0
+    ohne_zeit = []
+    for name in vortrag["module"]:
+        folien = folien_eines_moduls(name)
+        if vortrag["fassung"] == "kurz":
+            folien = [f for f in folien if KURZ.match(f)]
+        if not folien:
+            print(f"Hinweis: Modul '{name}' hat keine Folien für die Fassung '{vortrag['fassung']}'",
+                  file=sys.stderr)
+            continue
+        if any("TODO" in f for f in folien):
+            print(f"Hinweis: Modul '{name}' enthält noch TODOs", file=sys.stderr)
+        summe = 0.0
+        for f in folien:
+            d = dauer_in_sekunden(f)
+            if d is None:
+                ohne_zeit.append(f"{name}: {titel_der_folie(f)}")
+            else:
+                summe += d
+        gesamt += summe
+        bericht.append(f"  {name:<34} {len(folien):>2} Folien  {zeit(summe):>10}")
+        teile.extend(folien)
+
+    kontakt = vortrag.get("kontakt", "freifunk.net")
+    teile.append(
+        "## Vielen Dank!\n\n"
+        f"{kontakt}\n\n"
+        "Folien: 25 Jahre Freifunk – gemeinsames Slidedeck, CC BY-SA 4.0\n"
+    )
+
+    meta = {"title": vortrag["titel"], "lang": vortrag.get("sprache", "de")}
+    if vortrag.get("untertitel"):
+        meta["subtitle"] = vortrag["untertitel"]
+    if vortrag.get("vortragende"):
+        meta["author"] = vortrag["vortragende"]
+    if vortrag.get("datum"):
+        meta["date"] = str(vortrag["datum"])
+    kopf = "---\n" + yaml.safe_dump(meta, allow_unicode=True, sort_keys=False) + "---\n\n"
+
+    bericht.append(f"  {'Gesamt (ohne Titel/Schluss)':<34} {'':>9}  {zeit(gesamt):>10}")
+    if ohne_zeit:
+        bericht.append("  Ohne Zeitangabe in den Notizen:")
+        bericht.extend(f"    - {x}" for x in ohne_zeit)
+    return kopf + "\n".join(teile), "\n".join(bericht)
+
+
+def baue(markdown, ziel_name):
+    for prog in ("pandoc", "soffice"):
+        if not shutil.which(prog):
+            fehler(f"'{prog}' ist nicht installiert")
+    out = ROOT / "build"
+    out.mkdir(exist_ok=True)
+    ref = ROOT / "template" / "reference.pptx"
+    with tempfile.TemporaryDirectory() as tmp:
+        md = Path(tmp) / f"{ziel_name}.md"
+        pptx = Path(tmp) / f"{ziel_name}.pptx"
+        md.write_text(markdown, encoding="utf-8")
+        cmd = ["pandoc", str(md), "-o", str(pptx)]
+        if ref.exists():
+            cmd += ["--reference-doc", str(ref)]
+        subprocess.run(cmd, cwd=ROOT, check=True)
+        for fmt in ("odp", "pdf"):
+            subprocess.run(
+                ["soffice", "--headless", "--convert-to", fmt, "--outdir", str(out), str(pptx)],
+                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+    return out / f"{ziel_name}.odp", out / f"{ziel_name}.pdf"
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("vortrag", help="Pfad zur Vortragsdatei (YAML)")
+    p.add_argument("--nur-md", action="store_true", help="nur das zusammengesetzte Markdown nach build/ schreiben")
+    p.add_argument("--zeit", action="store_true", help="nur die geschätzte Sprechzeit anzeigen")
+    args = p.parse_args()
+
+    vortrag = lade_vortrag(args.vortrag)
+    name = Path(args.vortrag).stem
+    markdown, bericht = stelle_zusammen(vortrag)
+
+    print(f"{vortrag['titel']} ({vortrag['fassung']}fassung)")
+    print(bericht)
+    if args.zeit:
+        return
+    if args.nur_md:
+        (ROOT / "build").mkdir(exist_ok=True)
+        ziel = ROOT / "build" / f"{name}.md"
+        ziel.write_text(markdown, encoding="utf-8")
+        print(f"Geschrieben: {ziel.relative_to(ROOT)}")
+        return
+    odp, pdf = baue(markdown, name)
+    print(f"Fertig: {odp.relative_to(ROOT)}, {pdf.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()
