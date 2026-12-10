@@ -15,10 +15,17 @@
 ## Geplantes Werkzeug
 
 Folien werden als **Markdown** geschrieben, ein Modul pro Ordner unter [`module/`](module/).
-Daraus erzeugt [Pandoc](https://pandoc.org/) PPTX-Dateien mit editierbarem Text auf Basis einer gemeinsamen **Impress-Masterfolie** (`--reference-doc`). LibreOffice wandelt sie anschließend automatisch in ODP und PDF um.
+Daraus entstehen automatisch **ODP** (LibreOffice Impress) und **PDF**, mit editierbarem Text und Sprechernotizen. Technisch erzeugt [Pandoc](https://pandoc.org/) dafür zuerst eine PPTX als Zwischenschritt (Pandoc kann ODP nicht direkt schreiben), die LibreOffice dann umwandelt. Das gemeinsame Design kommt aus einer **Impress-Masterfolie**, die als `template/reference.pptx` abgelegt wird.
+
+Lokal bauen (benötigt `pandoc` und LibreOffice):
+
+```sh
+scripts/build.sh                      # alle Module nach build/
+scripts/build.sh 01-vision-und-werte  # nur ein Modul
+```
 
 - Wer Git kann, schreibt Markdown und schickt einen Pull Request.
-- Wer lieber klickt, lädt die fertige ODP/PPTX herunter und passt sie lokal an.
+- Wer lieber klickt, lädt die fertige ODP herunter und passt sie lokal an.
 - Wer weder noch möchte, schreibt ein Issue mit Korrekturen, Ideen oder Feedback.
 
 Sprechernotizen werden in Pandoc so geschrieben:
