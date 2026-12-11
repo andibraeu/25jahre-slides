@@ -75,7 +75,7 @@ jobs:
             echo "Geschätzte Sprechzeit laut Notizen:"
             echo
             echo '```'
-            cat tmp/bericht.txt
+            grep -v "^Fertig:" tmp/bericht.txt
             echo '```'
             echo
             echo "Möchtest du etwas ändern? Bearbeite einfach das Issue, dann baue ich den Vortrag neu."
