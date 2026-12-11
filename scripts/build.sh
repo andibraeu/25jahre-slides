@@ -14,8 +14,9 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$out"
 
-ref=()
-[ -f "$root/template/reference.pptx" ] && ref=(--reference-doc "$root/template/reference.pptx")
+# Module werden im Layout LAYOUT gebaut (Standard: freifunk)
+layout="${LAYOUT:-freifunk}"
+ref=(--reference-doc "$root/template/$layout/reference.pptx")
 
 if [ $# -gt 0 ]; then modules=("$@"); else
   modules=(); for d in "$root"/module/*/; do modules+=("$(basename "$d")"); done

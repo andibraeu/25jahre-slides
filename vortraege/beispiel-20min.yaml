@@ -5,6 +5,7 @@ untertitel: "Freie Netze von der Nachbarschaft für die Nachbarschaft"
 vortragende: "Name, Freifunk-Community"
 datum: "2027"
 fassung: lang
+layout: freifunk
 module:
   - 01-vision-und-werte
   - 02-wie-es-funktioniert

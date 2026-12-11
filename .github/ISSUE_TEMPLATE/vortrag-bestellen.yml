@@ -45,6 +45,25 @@ body:
       default: 0
     validations:
       required: true
+  - type: dropdown
+    id: layout
+    attributes:
+      label: Layout
+      description: "einfach: schlicht zum Selbstgestalten · freifunk: Freifunk-Farben · jubilaeum: 25-Jahre-Design (vorläufig) · community: Freifunk-Farben mit eurem Community-Namen"
+      options:
+        - freifunk
+        - einfach
+        - jubilaeum
+        - community
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: community
+    attributes:
+      label: Community
+      description: Nur für das Layout „community“, erscheint in der Fußzeile.
+      placeholder: "Freifunk Weimar"
   - type: checkboxes
     id: module
     attributes:

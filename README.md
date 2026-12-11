@@ -15,7 +15,7 @@
 ## Geplantes Werkzeug
 
 Folien werden als **Markdown** geschrieben, ein Modul pro Ordner unter [`module/`](module/).
-Daraus entstehen automatisch **ODP** (LibreOffice Impress) und **PDF**, mit editierbarem Text und Sprechernotizen. Technisch erzeugt [Pandoc](https://pandoc.org/) dafür zuerst eine PPTX als Zwischenschritt (Pandoc kann ODP nicht direkt schreiben), die LibreOffice dann umwandelt. Das gemeinsame Design kommt aus einer **Impress-Masterfolie**, die als `template/reference.pptx` abgelegt wird.
+Daraus entstehen automatisch **ODP** (LibreOffice Impress) und **PDF**, mit editierbarem Text und Sprechernotizen. Technisch erzeugt [Pandoc](https://pandoc.org/) dafür zuerst eine PPTX als Zwischenschritt (Pandoc kann ODP nicht direkt schreiben), die LibreOffice dann umwandelt. Das Design kommt aus einer von mehreren **Layout-Vorlagen** in [`template/`](template/), die sich pro Vortrag auswählen lassen.
 
 Lokal bauen (benötigt `pandoc` und LibreOffice):
 
@@ -41,7 +41,7 @@ Ca. 60 Sekunden. Was hier erzählt werden soll …
 :::
 ```
 
-Die Build-Pipeline (CI) und die Masterfolie folgen.
+Bei jeder Änderung baut GitHub Actions alle Module und Vorträge und legt sie im Release „Aktuelle Folien“ ab.
 
 ## Struktur
 
@@ -57,7 +57,8 @@ module/
   08-reclaim-your-internet/
   99-eure-community/        # Platzhalter-Vorlage
 vortraege/                  # Vortragsdateien: welche Module, lang oder kurz
-scripts/                    # build.sh (alles bauen), vortrag.py (einen Vortrag bauen)
+template/                   # Layouts: einfach, freifunk, jubilaeum, community
+scripts/                    # build.sh (alles bauen), vortrag.py (einen Vortrag bauen), make_templates.py (Layouts erzeugen)
 INHALTE.md                  # Übersicht: Quellen, Stand, offene Fragen
 ```
 
