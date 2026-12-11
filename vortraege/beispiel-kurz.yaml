@@ -3,6 +3,7 @@ titel: "25 Jahre Freifunk"
 untertitel: "Kurzvortrag"
 vortragende: "Name, Freifunk-Community"
 fassung: kurz
+layout: jubilaeum
 module:
   - 01-vision-und-werte
   - 02-wie-es-funktioniert

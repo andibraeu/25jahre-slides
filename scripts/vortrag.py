@@ -16,12 +16,17 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 MODULE_DIR = ROOT / "module"
+TEMPLATE_DIR = ROOT / "template"
+STANDARD_LAYOUT = "freifunk"
+COMMUNITY_PLATZHALTER = "{{COMMUNITY}}"
 
 FRONT_MATTER = re.compile(r"\A---\n.*?\n---\n", re.S)
 COMMENT = re.compile(r"<!--.*?-->", re.S)
@@ -49,7 +54,25 @@ def lade_vortrag(pfad):
     if fassung not in ("lang", "kurz"):
         fehler(f"'fassung' muss 'lang' oder 'kurz' sein, nicht '{fassung}'")
     daten["fassung"] = fassung
+    layout = daten.get("layout", STANDARD_LAYOUT)
+    if not (TEMPLATE_DIR / layout / "reference.pptx").exists():
+        verfuegbar = ", ".join(sorted(p.name for p in TEMPLATE_DIR.iterdir() if p.is_dir()))
+        fehler(f"Layout '{layout}' gibt es nicht. Verfügbar: {verfuegbar}")
+    daten["layout"] = layout
     return daten
+
+
+def vorlage(layout, community, ziel):
+    """Kopiert die Layout-Vorlage und setzt den Community-Namen ein."""
+    quelle = TEMPLATE_DIR / layout / "reference.pptx"
+    name = escape(community or "Freifunk")
+    with zipfile.ZipFile(quelle) as zin, zipfile.ZipFile(ziel, "w", zipfile.ZIP_DEFLATED) as zout:
+        for item in zin.infolist():
+            daten = zin.read(item.filename)
+            if item.filename.endswith(".xml"):
+                daten = daten.replace(COMMUNITY_PLATZHALTER.encode(), name.encode("utf-8"))
+            zout.writestr(item, daten)
+    return ziel
 
 
 def folien_eines_moduls(name):
@@ -133,20 +156,18 @@ def stelle_zusammen(vortrag):
     return kopf + "\n".join(teile), "\n".join(bericht)
 
 
-def baue(markdown, ziel_name):
+def baue(markdown, ziel_name, layout=STANDARD_LAYOUT, community=None):
     for prog in ("pandoc", "soffice"):
         if not shutil.which(prog):
             fehler(f"'{prog}' ist nicht installiert")
     out = ROOT / "build"
     out.mkdir(exist_ok=True)
-    ref = ROOT / "template" / "reference.pptx"
     with tempfile.TemporaryDirectory() as tmp:
+        ref = vorlage(layout, community, Path(tmp) / "reference.pptx")
         md = Path(tmp) / f"{ziel_name}.md"
         pptx = Path(tmp) / f"{ziel_name}.pptx"
         md.write_text(markdown, encoding="utf-8")
-        cmd = ["pandoc", str(md), "-o", str(pptx)]
-        if ref.exists():
-            cmd += ["--reference-doc", str(ref)]
+        cmd = ["pandoc", str(md), "-o", str(pptx), "--reference-doc", str(ref)]
         subprocess.run(cmd, cwd=ROOT, check=True)
         for fmt in ("odp", "pdf"):
             subprocess.run(
@@ -167,7 +188,7 @@ def main():
     name = Path(args.vortrag).stem
     markdown, bericht = stelle_zusammen(vortrag)
 
-    print(f"{vortrag['titel']} ({vortrag['fassung']}fassung)")
+    print(f"{vortrag['titel']} ({vortrag['fassung']}fassung, Layout {vortrag['layout']})")
     print(bericht)
     if args.zeit:
         return
@@ -177,7 +198,7 @@ def main():
         ziel.write_text(markdown, encoding="utf-8")
         print(f"Geschrieben: {ziel.relative_to(ROOT)}")
         return
-    odp, pdf = baue(markdown, name)
+    odp, pdf = baue(markdown, name, vortrag["layout"], vortrag.get("community"))
     print(f"Fertig: {odp.relative_to(ROOT)}, {pdf.relative_to(ROOT)}")
 
 

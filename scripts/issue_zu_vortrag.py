@@ -21,6 +21,8 @@ FELDER = {
     "Vortragende": "vortragende",
     "Datum": "datum",
     "Fassung": "fassung",
+    "Layout": "layout",
+    "Community": "community",
     "Kontakt auf der Schlussfolie": "kontakt",
 }
 
@@ -60,6 +62,9 @@ def main():
         fehler("Der Titel fehlt.")
     if vortrag.get("fassung") not in ("lang", "kurz"):
         vortrag["fassung"] = "lang"
+    layouts = {p.name for p in (ROOT / "template").iterdir() if p.is_dir()}
+    if vortrag.get("layout") not in layouts:
+        vortrag["layout"] = "freifunk"
 
     Path(sys.argv[1]).write_text(
         yaml.safe_dump(vortrag, allow_unicode=True, sort_keys=False), encoding="utf-8"

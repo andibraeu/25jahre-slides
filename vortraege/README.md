@@ -34,6 +34,8 @@ Bei jeder Änderung auf `main` werden alle Module und Beispielvorträge neu geba
 | `vortragende` | nein | Namen und Community |
 | `datum` | nein | Datum auf der Titelfolie |
 | `fassung` | nein | `lang` (Standard, alle Folien) oder `kurz` (nur Folien mit `{.kurz}`) |
+| `layout` | nein | `freifunk` (Standard), `einfach`, `jubilaeum` oder `community`, siehe [template/](../template/) |
+| `community` | nein | Name der Community für die Fußzeile im Layout `community` |
 | `module` | ja | Liste der Modulordner aus `module/`, in Vortragsreihenfolge |
 | `kontakt` | nein | Text auf der Schlussfolie |
 | `sprache` | nein | Sprachcode, Standard `de` |
