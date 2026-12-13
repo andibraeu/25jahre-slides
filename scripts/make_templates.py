@@ -18,6 +18,7 @@ import tempfile
 from pathlib import Path
 
 from lxml import etree
+from PIL import Image
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
@@ -30,8 +31,9 @@ NS = {
     "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
 }
 
-MAGENTA = "DC0067"
-GELB = "FFB400"
+# Farben aus dem offiziellen Logo (template/logos/freifunk-logo.svg)
+MAGENTA = "DE2C68"
+GELB = "FFCC33"
 DUNKEL = "333333"
 GRAU = "666666"
 WEISS = "FFFFFF"
@@ -41,6 +43,7 @@ COMMUNITY_PLATZHALTER = "{{COMMUNITY}}"
 
 LAYOUTS = {
     "einfach": {
+        "logo": False,
         "beschreibung": "Schlicht, schwarz auf weiß, zum Selbstanpassen in Impress",
         "schrift": "Open Sans",
         "titelfarbe": DUNKEL,
@@ -50,6 +53,7 @@ LAYOUTS = {
         "fusszeile": None,
     },
     "freifunk": {
+        "logo": True,
         "beschreibung": "Freifunk-Farben Magenta und Gelb",
         "schrift": "Open Sans",
         "titelfarbe": MAGENTA,
@@ -59,6 +63,7 @@ LAYOUTS = {
         "fusszeile": "freifunk.net",
     },
     "jubilaeum": {
+        "logo": True,
         "beschreibung": "Platzhalter für das 25-Jahre-Design, bis es fertig ist",
         "schrift": "Open Sans",
         "titelfarbe": DUNKEL,
@@ -68,6 +73,7 @@ LAYOUTS = {
         "fusszeile": "25 Jahre Freifunk · 2002–2027",
     },
     "community": {
+        "logo": True,
         "beschreibung": "Freifunk-Farben mit dem Namen der eigenen Community in der Fußzeile",
         "schrift": "Open Sans",
         "titelfarbe": MAGENTA,
@@ -154,6 +160,31 @@ class Uebertrag:
 
 
 UEBERTRAG = None
+LOGO_DIR = ROOT / "template" / "logos"
+
+
+def bild(ziel, pfad, x, y, b=None, h=None):
+    """Bild in Master oder Layout `ziel` einsetzen (Seitenverhältnis bleibt erhalten)."""
+    pic = UEBERTRAG.folie.shapes.add_picture(str(pfad), x, y, b, h)
+    el = copy.deepcopy(pic._element)
+    pic._element.getparent().remove(pic._element)
+    _, rid = ziel.part.get_or_add_image_part(str(pfad))
+    el.find(f".//{{{NS['a']}}}blip").set(
+        "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed", rid)
+    el.find(".//p:cNvPr", NS).set("id", str(UEBERTRAG.naechste_id))
+    UEBERTRAG.naechste_id += 1
+    ziel.shapes._spTree.append(el)
+    return el
+
+
+def platte(ziel_shapes, x, y, b, h):
+    s = UEBERTRAG.folie.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, x, y, b, h)
+    s.fill.solid()
+    s.fill.fore_color.rgb = RGBColor.from_string(WEISS)
+    s.line.fill.background()
+    s.shadow.inherit = False
+    s.adjustments[0] = 0.12
+    return UEBERTRAG.einfuegen(s, ziel_shapes)
 
 
 def rechteck(ziel_shapes, x, y, b, h, farbe):
@@ -216,9 +247,17 @@ def gestalte(prs, cfg):
     if cfg["balken"]:
         # schmaler Farbbalken am oberen Rand jeder Folie
         nach_hinten(rechteck(master.shapes, 0, 0, w, Emu(int(h * 0.025)), cfg["balken"]))
+    fuss_breite = 0.56 if cfg["logo"] else 0.6
     if cfg["fusszeile"]:
-        textfeld(master.shapes, Emu(int(w * 0.35)), Emu(int(h * 0.925)), Emu(int(w * 0.6)),
+        textfeld(master.shapes, Emu(int(w * 0.35)), Emu(int(h * 0.925)), Emu(int(w * fuss_breite)),
                  Emu(int(h * 0.06)), cfg["fusszeile"], GRAU, groesse=11)
+    if cfg["logo"]:
+        # Freifunk-Signet klein unten rechts auf jeder Folie
+        hoehe = int(h * 0.06)
+        signet = LOGO_DIR / "freifunk-signet.png"
+        sb, sh = Image.open(signet).size
+        breite = int(hoehe * sb / sh)
+        bild(master, signet, Emu(int(w * 0.97) - breite), Emu(int(h * 0.925)), Emu(breite), Emu(hoehe))
 
     titel_layout = prs.slide_layouts[0]
     if cfg["titelfolie_hintergrund"]:
@@ -234,6 +273,16 @@ def gestalte(prs, cfg):
         if cfg["fusszeile"]:
             textfeld(titel_layout.shapes, Emu(int(w * 0.35)), Emu(int(h * 0.925)),
                      Emu(int(w * 0.6)), Emu(int(h * 0.06)), cfg["fusszeile"], WEISS, groesse=11)
+        if cfg["logo"]:
+            # Freifunk-Logo (Schriftzug neben dem Signet) oben links auf weißer Fläche
+            logo = LOGO_DIR / "freifunk-logo-quer.png"
+            lb, lh = Image.open(logo).size
+            hoehe = int(h * 0.11)
+            breite = int(hoehe * lb / lh)
+            rand = int(hoehe * 0.2)
+            x, y = int(titel.left) + 91440, int(h * 0.07)
+            platte(titel_layout.shapes, Emu(x - rand), Emu(y - rand), Emu(breite + 2 * rand), Emu(hoehe + 2 * rand))
+            bild(titel_layout, logo, Emu(x), Emu(y), Emu(breite), Emu(hoehe))
 
 
 def baue(name):
