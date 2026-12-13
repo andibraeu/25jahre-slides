@@ -5,7 +5,7 @@ Jedes Layout ist eine Vorlage `template/<name>/reference.pptx`, die Pandoc als D
 | Layout | Gedacht für |
 |---|---|
 | `einfach` | Schlicht, schwarz auf weiß. Für alle, die die ODP danach in Impress selbst gestalten wollen |
-| `freifunk` | Freifunk-Farben (Magenta `#DC0067`, Gelb `#FFB400`), Titelfolie in Magenta, `freifunk.net` in der Fußzeile. **Standard** |
+| `freifunk` | Freifunk-Farben aus dem offiziellen Logo (Magenta `#DE2C68`, Gelb `#FFCC33`), Titelfolie in Magenta mit Freifunk-Logo, Signet und `freifunk.net` in der Fußzeile. **Standard** |
 | `jubilaeum` | Vorläufiger Platzhalter für das 25-Jahre-Design: dunkle Titelfolie, gelber Balken, „25 Jahre Freifunk · 2002–2027“ in der Fußzeile |
 | `community` | Wie `freifunk`, aber mit dem Namen der eigenen Community in der Fußzeile (Feld `community` in der Vortragsdatei bzw. im Bestellformular) |
 
@@ -33,4 +33,6 @@ Im Layout `community` steht in der Fußzeile der Platzhalter `{{COMMUNITY}}`. Er
 
 ## Logos
 
-Die Vorlagen enthalten kein festes Logo. Ein Community-Logo kann pro Vortrag per Link übergeben werden und wird beim Bauen in Titelfolie und Fußzeile eingesetzt (`scripts/logo.py`). Vorgaben zu Format und Seitenverhältnis: [vortraege/README.md](../vortraege/README.md#logo).
+Die Layouts `freifunk`, `jubilaeum` und `community` enthalten das offizielle Freifunk-Logo: quer (Schriftzug neben dem Signet) oben links auf der Titelfolie, das Signet klein unten rechts auf jeder Folie. `einfach` bleibt ohne Logo. Dateien und Herkunft: [logos/](logos/).
+
+Zusätzlich kann pro Vortrag ein Community-Logo per Link übergeben werden. Es wird beim Bauen oben rechts auf der Titelfolie und klein links in der Fußzeile eingesetzt (`scripts/logo.py`). Vorgaben zu Format und Seitenverhältnis: [vortraege/README.md](../vortraege/README.md#logo).
