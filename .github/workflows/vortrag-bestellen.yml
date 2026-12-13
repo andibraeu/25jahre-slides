@@ -28,7 +28,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends pandoc libreoffice-impress fonts-dejavu fonts-open-sans
-          pip install pyyaml
+          pip install pyyaml pillow python-pptx
 
       - name: Formular auslesen
         id: lesen
@@ -54,8 +54,22 @@ jobs:
           exit 1
 
       - name: Vortrag bauen
+        id: bauen
         run: |
-          scripts/vortrag.py "tmp/vortrag-$NR.yaml" | tee tmp/bericht.txt
+          set -o pipefail
+          scripts/vortrag.py "tmp/vortrag-$NR.yaml" 2> tmp/fehler.txt | tee tmp/bericht.txt
+
+      - name: Baufehler melden
+        if: failure() && steps.bauen.outcome == 'failure'
+        run: |
+          {
+            echo "Beim Bauen des Vortrags ist etwas schiefgegangen:"
+            echo
+            grep -v javaldx tmp/fehler.txt | tail -5 | sed 's/^/> /'
+            echo
+            echo "Bitte bearbeite das Issue, dann versuche ich es erneut."
+          } > tmp/kommentar.md
+          gh issue comment "$NR" --body-file tmp/kommentar.md
 
       - name: Dateien bereitstellen
         run: |

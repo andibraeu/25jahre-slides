@@ -23,6 +23,7 @@ FELDER = {
     "Fassung": "fassung",
     "Layout": "layout",
     "Community": "community",
+    "Logo (Link)": "logo",
     "Kontakt auf der Schlussfolie": "kontakt",
 }
 
@@ -62,6 +63,8 @@ def main():
         fehler("Der Titel fehlt.")
     if vortrag.get("fassung") not in ("lang", "kurz"):
         vortrag["fassung"] = "lang"
+    if vortrag.get("logo") and not vortrag["logo"].startswith("https://"):
+        fehler("Der Logo-Link muss mit https:// beginnen.")
     layouts = {p.name for p in (ROOT / "template").iterdir() if p.is_dir()}
     if vortrag.get("layout") not in layouts:
         vortrag["layout"] = "freifunk"

@@ -64,6 +64,12 @@ body:
       label: Community
       description: Nur für das Layout „community“, erscheint in der Fußzeile.
       placeholder: "Freifunk Weimar"
+  - type: input
+    id: logo
+    attributes:
+      label: Logo (Link)
+      description: "Optional. https-Link zu einem PNG oder JPEG, am besten mit transparentem Hintergrund, mind. 600 px breit, Seitenverhältnis zwischen 1:1 und 3:1. Erscheint oben rechts auf der Titelfolie und klein in der Fußzeile."
+      placeholder: "https://example.org/community-logo.png"
   - type: checkboxes
     id: module
     attributes:

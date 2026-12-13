@@ -30,3 +30,7 @@ Sobald es z. B. das 25-Jahre-Design gibt, kann man ein Layout auch von Hand gest
 4. Den Eintrag für dieses Layout aus `LAYOUTS` in `scripts/make_templates.py` entfernen, damit er nicht überschrieben wird
 
 Im Layout `community` steht in der Fußzeile der Platzhalter `{{COMMUNITY}}`. Er wird beim Bauen durch den Community-Namen ersetzt und muss erhalten bleiben.
+
+## Logos
+
+Die Vorlagen enthalten kein festes Logo. Ein Community-Logo kann pro Vortrag per Link übergeben werden und wird beim Bauen in Titelfolie und Fußzeile eingesetzt (`scripts/logo.py`). Vorgaben zu Format und Seitenverhältnis: [vortraege/README.md](../vortraege/README.md#logo).
