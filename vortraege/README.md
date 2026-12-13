@@ -36,6 +36,7 @@ Bei jeder Änderung auf `main` werden alle Module und Beispielvorträge neu geba
 | `fassung` | nein | `lang` (Standard, alle Folien) oder `kurz` (nur Folien mit `{.kurz}`) |
 | `layout` | nein | `freifunk` (Standard), `einfach`, `jubilaeum` oder `community`, siehe [template/](../template/) |
 | `community` | nein | Name der Community für die Fußzeile im Layout `community` |
+| `logo` | nein | Community-Logo: https-Link oder Pfad im Repository (PNG/JPEG, siehe unten) |
 | `module` | ja | Liste der Modulordner aus `module/`, in Vortragsreihenfolge |
 | `kontakt` | nein | Text auf der Schlussfolie |
 | `sprache` | nein | Sprachcode, Standard `de` |
@@ -53,3 +54,14 @@ In den Modulen werden Folien, die auch in einen kurzen Vortrag gehören, so mark
 ```
 
 Mit `fassung: kurz` werden nur diese Folien übernommen.
+
+## Logo
+
+Mit `logo` (bzw. dem Feld „Logo (Link)“ im Bestellformular) kommt ein Community-Logo in den Vortrag: groß oben rechts auf der Titelfolie (bei farbigen Layouts auf einer weißen Fläche) und klein links in der Fußzeile jeder Folie. Es funktioniert in allen Layouts.
+
+Das Logo wird ohne Verzerrung in einen Rahmen mit Seitenverhältnis **3:1** (Breite : Höhe) eingepasst. Transparente Ränder werden abgeschnitten.
+
+- Format: **PNG** (am besten mit transparentem Hintergrund) oder JPEG. SVG geht nicht.
+- Größe: mindestens 600 px breit, höchstens 5 MB
+- Seitenverhältnis: zwischen 1:1 (quadratisch) und 3:1. Breitere Logos werden entsprechend flacher.
+- Link: muss mit `https://` beginnen und direkt auf die Bilddatei zeigen (bei GitHub den „Raw“-Link nehmen)

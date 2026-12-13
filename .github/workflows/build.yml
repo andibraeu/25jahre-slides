@@ -23,7 +23,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends pandoc libreoffice-impress fonts-dejavu fonts-open-sans
-          pip install pyyaml
+          pip install pyyaml pillow python-pptx
 
       - name: Alle Module und Vorträge bauen
         run: scripts/build.sh

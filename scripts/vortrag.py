@@ -22,6 +22,8 @@ from xml.sax.saxutils import escape
 
 import yaml
 
+import logo as logo_mod
+
 ROOT = Path(__file__).resolve().parent.parent
 MODULE_DIR = ROOT / "module"
 TEMPLATE_DIR = ROOT / "template"
@@ -156,7 +158,7 @@ def stelle_zusammen(vortrag):
     return kopf + "\n".join(teile), "\n".join(bericht)
 
 
-def baue(markdown, ziel_name, layout=STANDARD_LAYOUT, community=None):
+def baue(markdown, ziel_name, layout=STANDARD_LAYOUT, community=None, logo=None):
     for prog in ("pandoc", "soffice"):
         if not shutil.which(prog):
             fehler(f"'{prog}' ist nicht installiert")
@@ -164,6 +166,8 @@ def baue(markdown, ziel_name, layout=STANDARD_LAYOUT, community=None):
     out.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         ref = vorlage(layout, community, Path(tmp) / "reference.pptx")
+        if logo:
+            logo_mod.setze_logo(ref, *logo, platte=(layout != "einfach"))
         md = Path(tmp) / f"{ziel_name}.md"
         pptx = Path(tmp) / f"{ziel_name}.pptx"
         md.write_text(markdown, encoding="utf-8")
@@ -185,6 +189,12 @@ def main():
     args = p.parse_args()
 
     vortrag = lade_vortrag(args.vortrag)
+    logo = None
+    if vortrag.get("logo") and not args.zeit:
+        try:
+            logo = logo_mod.lade_logo(str(vortrag["logo"]).strip())
+        except logo_mod.LogoFehler as e:
+            fehler(str(e))
     name = Path(args.vortrag).stem
     markdown, bericht = stelle_zusammen(vortrag)
 
@@ -198,7 +208,7 @@ def main():
         ziel.write_text(markdown, encoding="utf-8")
         print(f"Geschrieben: {ziel.relative_to(ROOT)}")
         return
-    odp, pdf = baue(markdown, name, vortrag["layout"], vortrag.get("community"))
+    odp, pdf = baue(markdown, name, vortrag["layout"], vortrag.get("community"), logo)
     print(f"Fertig: {odp.relative_to(ROOT)}, {pdf.relative_to(ROOT)}")
 
 
