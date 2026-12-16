@@ -27,6 +27,7 @@ import logo as logo_mod
 ROOT = Path(__file__).resolve().parent.parent
 MODULE_DIR = ROOT / "module"
 TEMPLATE_DIR = ROOT / "template"
+COMMUNITY_DIR = ROOT / "communities"
 STANDARD_LAYOUT = "freifunk"
 COMMUNITY_PLATZHALTER = "{{COMMUNITY}}"
 
@@ -79,14 +80,18 @@ def vorlage(layout, community, ziel):
 
 def folien_eines_moduls(name):
     """Liefert die Folien eines Moduls als Liste von Markdown-Blöcken."""
-    datei = MODULE_DIR / name / "folien.md"
+    ordner = MODULE_DIR / name
+    if not (ordner / "folien.md").exists():
+        ordner = COMMUNITY_DIR / name
+    datei = ordner / "folien.md"
     if not datei.exists():
-        fehler(f"Modul '{name}' gibt es nicht ({datei.relative_to(ROOT)})")
+        fehler(f"Modul '{name}' gibt es weder in module/ noch in communities/")
     text = datei.read_text(encoding="utf-8")
     text = FRONT_MATTER.sub("", text)
     text = COMMENT.sub("", text)
     # Bildpfade relativ zum Repo machen, damit pandoc sie vom Repo-Wurzelverzeichnis aus findet
-    text = re.sub(r"\]\((media/)", rf"](module/{name}/\1", text)
+    pfad = ordner.relative_to(ROOT).as_posix()
+    text = re.sub(r"\]\((media/)", rf"]({pfad}/\1", text)
     starts = [m.start() for m in SLIDE_HEADING.finditer(text)]
     return [text[a:b].strip() + "\n" for a, b in zip(starts, starts[1:] + [len(text)])]
 

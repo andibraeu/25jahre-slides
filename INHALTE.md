@@ -21,15 +21,15 @@ Stand: Dezember 2026. Grundlage ist eine Sichtung von gut einem Dutzend älterer
 
 | # | Modul | Zielgruppe | Quellen | Stand |
 |---|---|---|---|---|
-| 01 | Vision und Werte | alle | fast alle Talks (`freifunk.md`), *Free networks for everyone* | Inhalt stabil, neu formulieren |
-| 02 | Wie es funktioniert | alle | Szenarien aus *BeLUG*/*Mitmachkonferenz 2023*, *Free networks for everyone*, *Grundlagen* (re:publica 2016) | weitgehend übernehmbar, Bilder prüfen |
-| 03 | 25 Jahre Freifunk (Zeitleiste) | alle | *Einführung Weimarnetz* (2013/14), *BeLUG* (Geschichte), *Social Impact* | Stichpunkte vorhanden, muss neu gebaut werden |
+| 01 | Vision und Werte | alle | fast alle Talks (`freifunk.md`), *Free networks for everyone* | **Entwurf fertig** (6 Folien, ca. 8 min) |
+| 02 | Wie es funktioniert | alle | Szenarien aus *BeLUG*/*Mitmachkonferenz 2023*, *Free networks for everyone*, *Grundlagen* (re:publica 2016) | **Entwurf fertig** (6 Folien, ca. 7,5 min) |
+| 03 | 25 Jahre Freifunk (Zeitleiste) | alle | *Einführung Weimarnetz* (2013/14), *BeLUG* (Geschichte), *Social Impact* | **Entwurf fertig** (9 Folien, ca. 13 min; Jahreszahlen teils noch zu prüfen) |
 | 04 | Technik heute | Tech | – | **komplett neu**, alte Folien (OLSR, B.A.T.M.A.N., VPN wegen Störerhaftung) veraltet |
-| 05 | Mitmachen | alle | *Grundlagen* (re:publica 2016), *Netzinterne Dienste* (2016) | Links und Kontakte veraltet |
+| 05 | Mitmachen | alle | *Grundlagen* (re:publica 2016), *Netzinterne Dienste* (2016) | **Entwurf fertig** (4 Folien, ca. 5 min) |
 | 06 | Gesellschaft und Politik | Öffentlichkeit | *Überwachungsstaat* (CryptoCon15), *Social Impact* (Battlemesh v10), *Internet access is a human right* (2016) | Stoff reichlich, muss aktualisiert werden |
 | 07 | Community und Infrastruktur | Tech, intern | *Vorstellung c-base/NUUG* (`community.md`), *Die Freifunk API* (GPN16), *API goes international*, *GSoC 2016* | Struktur übernehmbar, Zahlen veraltet |
 | 08 | Reclaim your Internet | Öffentlichkeit | *Internet access is a human right* (2016) | an Kampagne anpassen |
-| 99 | Eure Community (Vorlage) | alle | – | neu |
+| 99 | Eure Community (Vorlage) | alle | – | **Vorlage fertig**, Beispiel: `communities/weimarnetz` |
 
 ## Details pro Modul
 

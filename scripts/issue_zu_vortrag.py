@@ -55,6 +55,15 @@ def main():
         m = re.match(r"-\s*\[[xX]\]\s*(\S+)", zeile.strip())
         if m and m.group(1) in vorhanden and m.group(1) not in module:
             module.append(m.group(1))
+    cm = a.get("Community-Modul", "").strip()
+    if cm and cm != "_No response_":
+        communities = {p.name for p in (ROOT / "communities").iterdir() if p.is_dir()}
+        if cm not in communities:
+            fehler(f"Das Community-Modul '{cm[:50]}' gibt es nicht. Vorhanden: {', '.join(sorted(communities))}")
+        if "99-eure-community" in module:
+            module[module.index("99-eure-community")] = cm
+        else:
+            module.append(cm)
     if not module:
         fehler("Es wurde kein Modul ausgewählt.")
     vortrag["module"] = module

@@ -1,0 +1,15 @@
+# Beispiel: Vortrag einer Community mit eigenem Modul, Layout und Logo-Feld.
+titel: "25 Jahre Freifunk"
+untertitel: "Freifunk in Weimar"
+vortragende: "Name, Weimarnetz e.V."
+fassung: lang
+layout: community
+community: "Weimarnetz"
+# logo: "https://…/weimarnetz-logo.png"   # Link zum Community-Logo eintragen
+module:
+  - 01-vision-und-werte
+  - 03-25-jahre-freifunk
+  - 02-wie-es-funktioniert
+  - weimarnetz
+  - 05-mitmachen
+kontakt: "weimarnetz.de · kontakt@weimarnetz.de"

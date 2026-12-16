@@ -9,8 +9,8 @@ layout: freifunk
 module:
   - 01-vision-und-werte
   - 02-wie-es-funktioniert
-  # - 03-25-jahre-freifunk     # noch in Arbeit
+  # - 03-25-jahre-freifunk     # ca. 13 min, sprengt sonst die 20 Minuten
   # - 04-technik-heute         # noch in Arbeit
-  # - 05-mitmachen             # noch in Arbeit
+  - 05-mitmachen
   # - 99-eure-community        # noch in Arbeit
 kontakt: "freifunk.net · community.freifunk.net"
