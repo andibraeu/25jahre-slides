@@ -78,13 +78,19 @@ body:
       options:
         - label: "01-vision-und-werte – Vision und Werte"
         - label: "02-wie-es-funktioniert – Wie Freifunk funktioniert"
-        - label: "03-25-jahre-freifunk – 25 Jahre Freifunk (in Arbeit)"
+        - label: "03-25-jahre-freifunk – 25 Jahre Freifunk"
         - label: "04-technik-heute – Technik heute (in Arbeit)"
-        - label: "05-mitmachen – Mitmachen (in Arbeit)"
+        - label: "05-mitmachen – Mitmachen"
         - label: "06-gesellschaft-und-politik – Gesellschaft und Politik (in Arbeit)"
         - label: "07-community-und-infrastruktur – Community und Infrastruktur (in Arbeit)"
         - label: "08-reclaim-your-internet – Reclaim your Internet (in Arbeit)"
-        - label: "99-eure-community – Vorlage für eure Community (in Arbeit)"
+        - label: "99-eure-community – Vorlage bzw. Modul eurer Community (siehe nächstes Feld)"
+  - type: input
+    id: community_modul
+    attributes:
+      label: Community-Modul
+      description: "Optional. Name eines Ordners in communities/ (z. B. weimarnetz). Ersetzt die Vorlage 99 bzw. wird ans Ende gehängt."
+      placeholder: "weimarnetz"
   - type: input
     id: kontakt
     attributes:
