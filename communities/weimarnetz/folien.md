@@ -28,9 +28,16 @@ Heute gehören rund 120 Router dazu, längst nicht mehr nur in Weimar, sondern a
 
 ## Wie es in Weimar anfing
 
+:::::::::: columns
+::: column
 - Auch in Weimar: kein DSL wegen OPAL-Glasfaser
 - WLAN-Router gab es noch nicht
 - Stattdessen: PCs mit WLAN-Karte unter dem Dach
+:::
+::: column
+![Weimarnetz-Knoten 363 auf einem Weimarer Dach, 2000er Jahre](media/node363.jpg)
+:::
+::::::::::
 
 ::: notes
 Ca. 60 Sekunden.
@@ -39,7 +46,7 @@ Weimar hatte dasselbe Problem wie Ostberlin: Die Telefonanschlüsse liefen über
 
 Fertige WLAN-Router zum Selbstflashen gab es damals noch nicht. Also standen ausrangierte PCs mit WLAN-Karte unter dem Dach und verbanden die Häuser. Heute reicht dafür ein Router für 40 Euro.
 
-Hier passt ein Foto aus der Anfangszeit, falls es eins gibt (TODO).
+Das Foto zeigt Knoten 363 auf einem Weimarer Dach: eine Antenne an einer Dachlatte, festgezurrt am Schornstein. So sahen viele Installationen in den 2000er Jahren aus.
 :::
 
 ## Unser Netz

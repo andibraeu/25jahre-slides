@@ -11,3 +11,4 @@
 
 | Datei | Urheber·in | Lizenz | Quelle |
 |---|---|---|---|
+| `media/node363.jpg` | Weimarnetz-Community | TODO: Lizenz im Wiki prüfen | Weimarnetz-Wiki, https://wireless.subsignal.org/images/c/ce/Node363.jpg (Installation aus den 2000er Jahren) |
