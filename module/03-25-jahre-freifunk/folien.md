@@ -35,7 +35,7 @@ Ca. 90 Sekunden.
 
 Nach der Wende hat die Telekom in Ostdeutschland moderne Glasfaser für Telefonanschlüsse verlegt, das sogenannte OPAL-Netz. Ausgerechnet darüber ließ sich kein DSL anbieten. Ganze Viertel blieben ohne schnelles Internet.
 
-Also haben Menschen sich selbst geholfen: Einer mit Anschluss teilt ihn per Funk mit den Nachbarn. Aus dieser Not ist eine Bewegung geworden.
+Also haben Menschen sich selbst geholfen: Einer mit Anschluss teilt ihn per Funk mit den Nachbarn. Fertige WLAN-Router gab es noch nicht, oft standen PCs mit WLAN-Karte unter dem Dach. Aus dieser Not ist eine Bewegung geworden. Manche Netze, etwa Weimarnetz (seit 2001), sind sogar älter als der Name Freifunk.
 :::
 
 ## 2002: Freifunk bekommt einen Namen
@@ -93,7 +93,7 @@ Ca. 90 Sekunden.
 
 Nach einem ersten Höhepunkt um 2007 kommt ab 2012 der große Schub. Einfachere Firmware macht das Mitmachen leicht, und nach den Snowden-Enthüllungen 2013 wollen viele Menschen Netze, die ihnen selbst gehören.
 
-Zu Spitzenzeiten gibt es über 400 lokale Communities mit mehr als 40.000 Routern. Aktuelle Zahlen: api.freifunk.net bzw. die Community-Karte auf freifunk.net (vor dem Vortrag nachsehen).
+Zu Spitzenzeiten gibt es über 400 lokale Communities mit mehr als 40.000 Routern. Aktuelle Zahlen: api.freifunk.net bzw. die Community-Karte auf community.freifunk.net (vor dem Vortrag nachsehen).
 :::
 
 ## Freifunk hilft

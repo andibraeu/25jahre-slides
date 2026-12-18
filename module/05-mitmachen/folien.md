@@ -59,14 +59,14 @@ Und dieser Vortrag ist auch eine Form des Mitmachens: Die Folien sind frei, nehm
 
 ## Hier geht's los {.kurz}
 
-- **Community finden**: freifunk.net
+- **Community finden**: community.freifunk.net
 - **Jubiläumsjahr**: Events, Vorträge, Feiern 2027
 - **Folien für eigene Vorträge**: frei unter CC BY-SA
 
 ::: notes
 Ca. 60 Sekunden.
 
-Auf freifunk.net gibt es eine Karte mit allen Communities. Gibt es bei euch noch keine, kann man eine gründen, und andere Communities helfen beim Start.
+Auf community.freifunk.net gibt es eine Karte mit allen Communities. Gibt es bei euch noch keine, kann man eine gründen, und andere Communities helfen beim Start.
 
 2027 finden überall Veranstaltungen zum Jubiläum statt. Wer selbst einen Vortrag halten will, findet diese Folien im gemeinsamen Repository.
 
