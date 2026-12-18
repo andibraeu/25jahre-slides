@@ -73,7 +73,7 @@ Hier passt ein Foto von einem Router auf einem Weimarer Dach.
 ## Macht mit! {.kurz}
 
 - **Router**: kompatiblen Router besorgen, Firmware von weimarnetz.de aufspielen, anschließen
-- **Treffen**: meist online, dienstags ab 20 Uhr
+- **Treffen**: dienstags ab ca. 20 Uhr, meist online
 - **Kontakt**: weimarnetz.de · kontakt@weimarnetz.de
 
 ::: notes
@@ -81,7 +81,5 @@ Ca. 60 Sekunden.
 
 Der Router richtet sich nach dem Aufspielen der Firmware selbst ein, das kann bis zu einer Stunde dauern. Welche Router passen, steht auf weimarnetz.de.
 
-Die Treffen finden meist online statt, über meet.weimarnetz.de/ImMaschinenraum. Dort hilft die Community auch beim ersten Router.
-
-TODO: Wochentag und Uhrzeit prüfen (Stand Flyer 09/2021).
+Die Treffen sind immer dienstags ab etwa 20 Uhr, meist online über meet.weimarnetz.de/ImMaschinenraum. Dort hilft die Community auch beim ersten Router.
 :::
