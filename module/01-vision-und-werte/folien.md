@@ -93,6 +93,7 @@ Optional für Tech-Publikum: Grundlage dafür ist das Pico Peering Agreement, ei
 - Eine eigene, unabhängige Infrastruktur aufbauen
 - Wissen weitergeben: Netze, Sicherheit, Dienste
 - Nicht von einem einzigen Anbieter abhängen
+- Die Privatsphäre schützen
 
 ::: notes
 Ca. 90 Sekunden.
