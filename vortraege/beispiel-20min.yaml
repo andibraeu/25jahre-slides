@@ -12,5 +12,5 @@ module:
   # - 03-25-jahre-freifunk     # noch in Arbeit
   # - 04-technik-heute         # noch in Arbeit
   # - 05-mitmachen             # noch in Arbeit
-  # - 99-eure-community        # noch in Arbeit
+  - 99-eure-community        # noch in Arbeit
 kontakt: "freifunk.net · community.freifunk.net"
