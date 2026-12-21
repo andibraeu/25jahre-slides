@@ -42,7 +42,7 @@ Tipp für Vortragende: Wenn möglich einen Router mitbringen und hochhalten.
 
 - Ein Balkon oder Dach reicht weiter
 - Außenrouter überbrücken Plätze, Parks und Gelände
-- Gut für Cafés, Vereinsheime und öffentliche Plätze
+- Gut für Cafés, Vereinsheime, öffentliche Plätze und vieles andere mehr
 
 ::: notes
 Ca. 60 Sekunden.
